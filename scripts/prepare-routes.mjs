@@ -15,13 +15,13 @@ const indexable = Boolean(origin) && (!process.env.CONTEXT || process.env.CONTEX
 const home = origin + '/';
 const person = { '@type': 'Person', '@id': home + '#diego-ariel', name: 'Diego Ariel', url: home, jobTitle: 'Diseñador y desarrollador web' };
 const routes = [
-  ['/', 'Diseño web para negocios en Argentina | Diego Ariel', 'Diego Ariel diseña páginas web para pymes, emprendimientos y alojamientos en Argentina. Mirá sus proyectos y pedí un presupuesto.', {
+  ['/', 'Diego Ariel | Diseño y desarrollo web', 'Diego Ariel diseña páginas web para negocios, emprendimientos y alojamientos. Mirá el portfolio y pedí un presupuesto online.', {
     '@graph': [person, { '@type': 'WebSite', url: home, name: 'Diego Ariel', inLanguage: 'es-AR', publisher: { '@id': person['@id'] } }],
   }],
   ['/proyectos/', 'Portfolio de diseño web | Diego Ariel', 'Explorá proyectos de diseño y desarrollo web para comercios, alojamientos y profesionales.', { '@type': 'CollectionPage', name: 'Portfolio de Diego Ariel' }],
   ...services.map(service => [servicePath(service), `${service.title} | Diego Ariel`, service.description, {
     '@type': 'Service', name: service.title, description: service.description,
-    areaServed: { '@type': 'Country', name: 'Argentina' }, provider: person,
+    provider: person,
   }]),
   ['/privacidad/', 'Política de privacidad — Diego Ariel', 'Cómo se usan los datos en este portfolio.'],
   ['/terminos/', 'Términos de uso — Diego Ariel', 'Condiciones de uso del portfolio de Diego Ariel.'],

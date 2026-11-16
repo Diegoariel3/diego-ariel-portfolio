@@ -7,3 +7,15 @@
 
 [context.production.environment]
   SITE_URL = "https://diegoariel.com.ar"
+
+[[redirects]]
+  from = "/diseno-web-para-pymes/"
+  to = "/diseno-web-para-negocios/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/paginas-web-para-cabanas/"
+  to = "/paginas-web-para-alojamientos/"
+  status = 301
+  force = true
