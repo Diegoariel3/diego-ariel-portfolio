@@ -203,3 +203,25 @@
 .service-page h3, .service-page li { margin-top: 12px; }
 .service-page ul { padding-left: 1.3em; }
 .service-page article a, .service-page li a { text-decoration: underline; text-underline-offset: 4px; }
+
+.hero-title { transform-origin: left top; }
+.portrait-bio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 90px);
+  padding-block: 12px clamp(44px, 6vw, 100px);
+}
+.portrait-bio img { width: 100%; height: auto; }
+.portrait-copy { max-width: 43ch; }
+.portrait-label { color: var(--accent); text-transform: uppercase; font-size: 12px; letter-spacing: .12em; }
+.portrait-copy h2 { font: 900 clamp(38px, 5vw, 84px)/.97 var(--display); text-transform: uppercase; margin-block: 16px; }
+.portrait-copy h2 + p { color: var(--muted); font-size: clamp(16px, 1.4vw, 22px); line-height: 1.55; }
+.portrait-copy a { margin-top: 18px; }
+.home-services { padding-block: 36px 76px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-title { mix-blend-mode: normal; }
+}
+@media (max-width: 700px) {
+  .portrait-bio { grid-template-columns: 1fr; gap: 24px; }
+}

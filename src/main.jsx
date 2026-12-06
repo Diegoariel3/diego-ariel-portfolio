@@ -8,6 +8,7 @@ import { projects } from './projects';
 import './styles.css';
 import ProjectsPage from './ProjectsPage';
 import ServicePage from './ServicePage';
+import WebAnatomy from './anatomy/WebAnatomy';
 import { services, servicePath } from './services';
 
 if (!import.meta.env.SSR) gsap.registerPlugin(ScrollTrigger);
@@ -111,6 +112,7 @@ function Project({ project }) {
 
 function App() {
   const appRef = useRef(null);
+  const scrollController = useRef(null);
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(null);
 
@@ -121,23 +123,31 @@ function App() {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       lenis = new Lenis({ duration: 1.05, smoothWheel: true, syncTouch: false, anchors: { offset: -84 } });
+      scrollController.current = lenis;
       lenis.on('scroll', ScrollTrigger.update);
       tick = time => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
       const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
       intro.from('.hero-letter', { yPercent: 112, rotate: 3, duration: 1.2, stagger: 0.035, clearProps: 'transform' }, 0.08)
-        .from('.hero-intro > *', { y: 22, opacity: 0, duration: 0.9, stagger: 0.09, clearProps: 'all' }, 0.45)
-        .from('.featured-image', { scale: 1.075, duration: 1.8, clearProps: 'transform' }, 0.25);
+        .from('.hero-intro > *', { y: 22, opacity: 0, duration: 0.9, stagger: 0.09, clearProps: 'all' }, 0.45);
+      const portrait = appRef.current.querySelector('.portrait-bio img');
+      const name = appRef.current.querySelector('.hero-title');
+      const crossing = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: name.parentElement, start: 'top 64px', endTrigger: portrait,
+          end: () => 'top ' + (64 - portrait.offsetHeight * .47) + 'px',
+          scrub: true, invalidateOnRefresh: true,
+        },
+      });
+      crossing.to(name, {
+        x: () => portrait.offsetWidth * .32,
+        scale: () => portrait.offsetWidth * .29 / name.offsetWidth,
+        duration: .58,
+      }).to(name, { opacity: 0, duration: .2 }, .8);
       gsap.to('.hero-intro', { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=120', scrub: true } });
       gsap.utils.toArray('.reveal-line').forEach(line => {
         gsap.from(line, { yPercent: 85, rotate: 1.5, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: line.parentElement, start: 'top 92%', once: true }, clearProps: 'transform' });
-      });
-      const accent = getComputedStyle(appRef.current).getPropertyValue('--accent').trim();
-      gsap.fromTo('.about-manifesto .word', { color: '#777570' }, {
-        color: accent,
-        stagger: 0.075,
-        ease: 'none',
-        scrollTrigger: { trigger: '.about-manifesto', start: 'top 82%', end: 'bottom 55%', scrub: 0.6 },
       });
       const contactLink = appRef.current.querySelector('.contact-marquee');
       gsap.fromTo(contactLink, { x: 0 }, {
@@ -145,7 +155,7 @@ function App() {
         ease: 'none',
         scrollTrigger: { trigger: '.contact-title', start: 'top bottom', end: 'bottom 65%', scrub: 0.5, invalidateOnRefresh: true },
       });
-      return () => { gsap.ticker.remove(tick); lenis.destroy(); };
+      return () => { scrollController.current = null; gsap.ticker.remove(tick); lenis.destroy(); };
     }, appRef);
     document.fonts.ready.then(() => ScrollTrigger.refresh());
     return () => mm.revert();
@@ -160,7 +170,6 @@ function App() {
     } catch { window.location.href = `mailto:${email}`; }
   }
 
-  const manifesto = 'Una buena web se ve bien. Una gran web también se siente tuya.';
   return <div ref={appRef}>
     <a className="skip-link" href="#contenido">Saltar al contenido</a>
     <Header />
@@ -168,36 +177,33 @@ function App() {
       <section className="hero section-pad" id="inicio" aria-labelledby="hero-title">
         <h1 className="hero-title" id="hero-title" aria-label="Diego Ariel"><span aria-hidden="true">{'DIEGO ARIEL'.split('').map((c, i) => <span className={c === ' ' ? 'hero-space' : 'hero-letter'} key={i}>{c === ' ' ? '\u00a0' : c}</span>)}</span></h1>
         <div className="hero-intro"><h2>Diseño & desarrollo web</h2><p>Páginas web a medida para negocios y emprendimientos de Argentina.</p><a className="text-link accent" href="#contacto"><RollingText>Hablemos</RollingText><Arrow /></a></div>
-        <figure className="featured">
-          <a className="featured-image" href={featuredProject.href} target="_blank" rel="noopener noreferrer" aria-label="Ver sitio de Nuestro Día (se abre en otra pestaña)">
-            <img src={featuredProject.preview} alt="Portada de Nuestro Día, con una pareja al atardecer" width="1265" height="712" fetchPriority="high" />
-          </a>
-          <figcaption>
-            <a href={featuredProject.href} target="_blank" rel="noopener noreferrer">
-              <h3>{featuredProject.title}</h3><span>{featuredProject.category}</span>
-              <span className="featured-action">Ver sitio <Arrow diagonal /></span>
-            </a>
-          </figcaption>
-        </figure>
+        <section className="portrait-bio" id="sobre-mi" aria-labelledby="bio-title">
+          <img src="/perfil-diego.webp" width="1672" height="941" fetchPriority="high" alt="Diego Ariel de perfil frente a un monitor con código" />
+          <div className="portrait-copy">
+            <p className="portrait-label">Sobre mí</p>
+            <h2 id="bio-title">Diseño y desarrollo web</h2>
+            <p>Diseño y desarrollo sitios web para negocios y profesionales. Trabajo con vos desde la primera idea hasta que tu web esté online.</p>
+            <a className="text-link accent" href="#contacto"><RollingText>Hablemos de tu proyecto</RollingText><Arrow /></a>
+          </div>
+        </section>
+
       </section>
+
+      <WebAnatomy scrollController={scrollController} />
 
       <section className="work section-pad" id="proyectos" aria-labelledby="work-title">
         <div className="section-heading"><h2 className="line-mask" id="work-title"><span className="reveal-line">Proyectos seleccionados</span></h2><span className="section-aside">Una idea. Su propia identidad.</span></div>
-        <div className="project-grid">{homeProjects.map(project => <Project key={project.id} project={project} />)}</div>
+        <div className="project-grid">{[featuredProject, ...homeProjects].map(project => <Project key={project.id} project={project} />)}</div>
         <a className="text-link archive-link" href="/proyectos/"><RollingText>Ver más proyectos</RollingText><Arrow diagonal /></a>
       </section>
 
-      <section className="about section-pad" id="sobre-mi" aria-labelledby="about-title">
-        <div className="about-heading"><h2 className="line-mask" id="about-title"><span className="reveal-line">Detrás de cada web,<br />una forma de mirar.</span></h2><p>Soy Diego Ariel. Diseño y desarrollo páginas web, combinando identidad visual, detalle y código para darle forma a cada proyecto.</p></div>
-        <p className="about-manifesto">{manifesto.split(' ').map((word, i) => <React.Fragment key={i}><span className="word">{word}</span>{' '}</React.Fragment>)}</p>
-        <section className="approach" id="servicios" aria-labelledby="services-title">
+        <section className="approach section-pad home-services" id="servicios" aria-labelledby="services-title">
           <h2 className="approach-intro" id="services-title">Servicios de diseño web</h2>
           <div className="service-list">{services.map(service => <div className="service" key={service.slug}>
             <h3><a href={servicePath(service)}>{service.title} ↗</a></h3>
             <p>{service.description}</p>
           </div>)}</div>
         </section>
-      </section>
 
       <section className="contact section-pad" id="contacto" aria-labelledby="contact-title">
         <div className="contact-intro"><p>¿Tenés una idea en mente?</p><span>La próxima web puede ser la tuya.</span></div>
