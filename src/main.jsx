@@ -155,7 +155,7 @@ function App() {
       });
       crossing.to(name, {
         x: () => portrait.offsetWidth * .32,
-        scale: () => portrait.offsetWidth * .29 / name.offsetWidth,
+        scale: () => portrait.offsetWidth * .24 / name.offsetWidth,
         duration: .58,
       }).to(name, { opacity: 0, duration: .2 }, .8);
       gsap.to('.hero-intro', { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=120', scrub: true } });
@@ -195,7 +195,7 @@ function App() {
           <WhatsAppLink />
         </div>
         <section className="portrait-bio" id="sobre-mi" aria-labelledby="bio-title">
-          <img src="/perfil-diego.webp" width="1672" height="941" fetchPriority="high" alt="Diego Ariel de perfil frente a un monitor con código" />
+          <img src="/perfil-diego.webp" width="1671" height="941" fetchPriority="high" alt="Diego Ariel de perfil frente a un monitor con código" />
           <div className="portrait-copy">
             <p className="portrait-label">Sobre mí</p>
             <h2 id="bio-title">Diseño y desarrollo web</h2>
