@@ -219,9 +219,19 @@
 .portrait-copy h2 + p { color: var(--muted); font-size: clamp(16px, 1.4vw, 22px); line-height: 1.55; }
 .portrait-copy a { margin-top: 18px; }
 .home-services { padding-block: 36px 76px; }
+.hero-whatsapp svg { width: 20px; height: 20px; flex: none; }
+.hero-intro > .hero-whatsapp {
+  justify-self: start;
+  gap: 9px;
+  min-height: 44px;
+  font-size: clamp(15px, 1.5vw, 22px);
+  white-space: nowrap;
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero .hero-title { mix-blend-mode: normal; }
 }
 @media (max-width: 700px) {
+  .hero-intro { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .hero-intro > .hero-whatsapp { font-size: 16px; }
   .portrait-bio { grid-template-columns: 1fr; gap: 24px; }
 }

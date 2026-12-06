@@ -14,6 +14,9 @@ import { services, servicePath } from './services';
 if (!import.meta.env.SSR) gsap.registerPlugin(ScrollTrigger);
 
 const email = 'diegoariel3@gmail.com';
+const whatsappNumber = '5491130837555';
+const whatsappMessage = 'Hola, Diego. Vi tu portfolio y me gustaría consultar por una página web para mi negocio';
+const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
 
 function Arrow({ diagonal = false, className = '' }) {
@@ -22,6 +25,16 @@ function Arrow({ diagonal = false, className = '' }) {
 
 function RollingText({ children }) {
   return <span className="rolling"><span className="rolling-main">{children}</span><span className="rolling-copy" aria-hidden="true">{children}</span></span>;
+}
+
+function WhatsAppLink() {
+  return <a className="text-link accent hero-whatsapp" href={whatsappLink}>
+    <RollingText>Hablemos por WhatsApp</RollingText>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20.5 11.75a8.5 8.5 0 0 1-12.64 7.43l-4.36 1.1 1.14-4.18a8.5 8.5 0 1 1 15.86-4.35Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
+      <path d="M9.2 7.25c-.28 0-.53.1-.73.32-.55.61-.75 1.31-.52 2.12.46 1.7 1.93 3.53 3.45 4.56 1.26.86 2.4 1.12 3.21.83.64-.23 1.18-.9 1.22-1.52.02-.18-.1-.3-.28-.39l-1.77-.86c-.18-.08-.32-.02-.44.13l-.59.73c-.12.15-.32.16-.5.07-1.04-.49-1.97-1.38-2.56-2.39-.11-.18-.08-.34.06-.5l.47-.56c.14-.15.18-.33.1-.51l-.65-1.68c-.08-.2-.23-.35-.47-.35Z" fill="currentColor"/>
+    </svg>
+  </a>;
 }
 
 function Header() {
@@ -176,14 +189,18 @@ function App() {
     <main id="contenido">
       <section className="hero section-pad" id="inicio" aria-labelledby="hero-title">
         <h1 className="hero-title" id="hero-title" aria-label="Diego Ariel"><span aria-hidden="true">{'DIEGO ARIEL'.split('').map((c, i) => <span className={c === ' ' ? 'hero-space' : 'hero-letter'} key={i}>{c === ' ' ? '\u00a0' : c}</span>)}</span></h1>
-        <div className="hero-intro"><h2>Diseño & desarrollo web</h2><p>Páginas web a medida para negocios y emprendimientos de Argentina.</p><a className="text-link accent" href="#contacto"><RollingText>Hablemos</RollingText><Arrow /></a></div>
+        <div className="hero-intro">
+          <h2>Diseño & desarrollo web</h2>
+          <p>Páginas web a medida para negocios y emprendimientos de Argentina.</p>
+          <WhatsAppLink />
+        </div>
         <section className="portrait-bio" id="sobre-mi" aria-labelledby="bio-title">
           <img src="/perfil-diego.webp" width="1672" height="941" fetchPriority="high" alt="Diego Ariel de perfil frente a un monitor con código" />
           <div className="portrait-copy">
             <p className="portrait-label">Sobre mí</p>
             <h2 id="bio-title">Diseño y desarrollo web</h2>
             <p>Diseño y desarrollo sitios web para negocios y profesionales. Trabajo con vos desde la primera idea hasta que tu web esté online.</p>
-            <a className="text-link accent" href="#contacto"><RollingText>Hablemos de tu proyecto</RollingText><Arrow /></a>
+            <a className="text-link accent" href="#proyectos"><RollingText>Ver proyectos</RollingText><Arrow /></a>
           </div>
         </section>
 
